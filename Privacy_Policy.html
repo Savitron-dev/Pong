@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy for Pong Game. Learn how Pong Game handles user information and local data storage.">
+    <title>Pong Game — Privacy Policy</title>
+
+    <!-- Google Fonts: Inter for crisp readability & JetBrains Mono for subtle retro accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Initialize theme immediately to prevent flash of unstyled theme -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('pong-privacy-theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {
+                // Fallback to light mode if localStorage is restricted
+            }
+        })();
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased selection:bg-slate-900 selection:text-white dark:selection:bg-emerald-400 dark:selection:text-slate-950 transition-colors duration-200">
+
+    <!-- Top Navigation / Header Bar -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 print:static print:border-b-2 print:border-slate-900 print:bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand / Minimalist Pong Icon -->
+            <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-800 dark:border-slate-700 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-200 print:border-slate-900">
+                    <!-- Minimalist Retro Pong Paddle & Ball SVG -->
+                    <svg class="w-6 h-6 text-white dark:text-emerald-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Left Paddle -->
+                        <rect x="2.5" y="4" width="2.5" height="9" rx="1.25" fill="currentColor"/>
+                        <!-- Right Paddle -->
+                        <rect x="19" y="11" width="2.5" height="9" rx="1.25" fill="currentColor"/>
+                        <!-- Center Court Dashed Line -->
+                        <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.5" stroke-opacity="0.4"/>
+                        <!-- Ball -->
+                        <rect x="10.25" y="8.25" width="3.5" height="3.5" rx="0.75" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-bold tracking-tight text-slate-900 dark:text-white leading-tight">Pong Game</span>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Privacy Policy</span>
+                </div>
+            </a>
+
+            <!-- Action Buttons (Print & Theme Toggle) -->
+            <div class="flex items-center gap-2 sm:gap-3 print:hidden">
+                <!-- Print / Save as PDF Button -->
+                <button
+                    id="printBtn"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-emerald-500"
+                    aria-label="Print or Save as PDF"
+                >
+                    <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Print / Save as PDF</span>
+                    <span class="sm:hidden">Print</span>
+                </button>
+
+                <!-- Light / Dark Mode Toggle -->
+                <button
+                    id="themeToggle"
+                    type="button"
+                    class="p-2.5 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-emerald-500"
+                    aria-label="Toggle Light and Dark Mode"
+                    title="Toggle Light / Dark Mode"
+                >
+                    <!-- Sun Icon (shown in dark mode) -->
+                    <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <!-- Moon Icon (shown in light mode) -->
+                    <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div id="top" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- Hero / Document Title Banner -->
+        <div class="mb-8 sm:mb-10 pb-8 border-b border-dashed border-slate-300 dark:border-slate-800">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 text-xs font-medium mb-4 print:border-slate-300 print:bg-transparent print:text-slate-700">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>No Personal Data Collected</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
+                Pong Game — Privacy Policy
+            </h1>
+
+            <p class="text-sm font-mono text-slate-500 dark:text-slate-400">
+                Last Updated: December 15, 2026
+            </p>
+        </div>
+
+        <!-- Mobile Quick-Jump Table of Contents (Visible below lg breakpoint) -->
+        <div class="lg:hidden mb-8 print:hidden">
+            <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <summary class="flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-slate-900 dark:text-white cursor-pointer select-none list-none">
+                    <span class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-slate-500 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+                        </svg>
+                        Table of Contents
+                    </span>
+                    <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </summary>
+                <nav aria-label="Mobile Table of Contents" class="px-4 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800">
+                    <ol class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+                        <li><a href="#section-1" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">1. Information Collection</a></li>
+                        <li><a href="#section-2" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">2. Local Data Storage</a></li>
+                        <li><a href="#section-3" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">3. Third-Party Services</a></li>
+                        <li><a href="#section-4" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">4. Data Sharing</a></li>
+                        <li><a href="#section-5" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">5. Data Retention and Deletion</a></li>
+                        <li><a href="#section-6" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">6. Children's Privacy</a></li>
+                        <li><a href="#section-7" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">7. Security</a></li>
+                        <li><a href="#section-8" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">8. Changes to This Privacy Policy</a></li>
+                        <li><a href="#section-9" class="block px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">9. Contact Information</a></li>
+                    </ol>
+                </nav>
+            </details>
+        </div>
+
+        <!-- Two-Column Layout: Sticky Sidebar TOC (Desktop) + Main Policy Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+            <!-- Desktop Sidebar Table of Contents -->
+            <aside class="hidden lg:block lg:col-span-4 sticky top-24 print:hidden">
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <h2 class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 px-2">
+                        Quick Navigation
+                    </h2>
+                    <nav id="desktopToc" aria-label="Table of Contents">
+                        <ul class="space-y-1 text-sm">
+                            <li><a href="#section-1" data-toc-link="section-1" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">01</span><span>Information Collection</span></a></li>
+                            <li><a href="#section-2" data-toc-link="section-2" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">02</span><span>Local Data Storage</span></a></li>
+                            <li><a href="#section-3" data-toc-link="section-3" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">03</span><span>Third-Party Services</span></a></li>
+                            <li><a href="#section-4" data-toc-link="section-4" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">04</span><span>Data Sharing</span></a></li>
+                            <li><a href="#section-5" data-toc-link="section-5" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">05</span><span>Data Retention and Deletion</span></a></li>
+                            <li><a href="#section-6" data-toc-link="section-6" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">06</span><span>Children's Privacy</span></a></li>
+                            <li><a href="#section-7" data-toc-link="section-7" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">07</span><span>Security</span></a></li>
+                            <li><a href="#section-8" data-toc-link="section-8" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">08</span><span>Changes to This Privacy Policy</span></a></li>
+                            <li><a href="#section-9" data-toc-link="section-9" class="toc-link flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"><span class="font-mono text-xs text-slate-400 dark:text-slate-500">09</span><span>Contact Information</span></a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Policy Content Card -->
+            <main class="lg:col-span-8 print:col-span-12">
+                <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-sm space-y-8 print:border-0 print:shadow-none print:p-0">
+
+                    <!-- Introduction -->
+                    <div class="space-y-3 text-base leading-relaxed text-slate-700 dark:text-slate-300 pb-6 border-b border-slate-100 dark:border-slate-800">
+                        <p>This Privacy Policy describes how Pong Game ("the App"), developed by the independent developer, handles user information.</p>
+                        <p>By using the App, you agree to the practices described in this Privacy Policy.</p>
+                    </div>
+
+                    <!-- Section 1 -->
+                    <section id="section-1" class="policy-section scroll-mt-24 space-y-3">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            1. Information Collection
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            The App does not collect, access, or transmit any personal information or sensitive user data from its users.
+                        </p>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            The App does not require users to create an account or provide personal information to play.
+                        </p>
+                    </section>
+
+                    <!-- Section 2 -->
+                    <section id="section-2" class="policy-section scroll-mt-24 space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            2. Local Data Storage
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            The App uses Unity's PlayerPrefs system to store basic game preferences and settings on the user's device.
+                        </p>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            This may include:
+                        </p>
+                        <ul class="list-disc pl-6 space-y-1.5 text-base leading-relaxed text-slate-700 dark:text-slate-300 marker:text-slate-400 dark:marker:text-emerald-400">
+                            <li>Audio and music preferences.</li>
+                            <li>Selected game difficulty.</li>
+                            <li>Other local gameplay preferences.</li>
+                        </ul>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            This information remains stored locally on the device and is not transmitted to the developer or any third party.
+                        </p>
+                    </section>
+
+                    <!-- Section 3 -->
+                    <section id="section-3" class="policy-section scroll-mt-24 space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            3. Third-Party Services
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            The App does not integrate third-party advertising services, analytics tools, tracking technologies, or other third-party services that collect or share user information.
+                        </p>
+                    </section>
+
+                    <!-- Section 4 -->
+                    <section id="section-4" class="policy-section scroll-mt-24 space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            4. Data Sharing
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            Since the App does not collect personal information, it does not sell, share, rent, or disclose users' personal information to third parties.
+                        </p>
+                    </section>
+
+                    <!-- Section 5 -->
+                    <section id="section-5" class="policy-section scroll-mt-24 space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            5. Data Retention and Deletion
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            The App does not maintain any personal user information on external servers.
+                        </p>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            Game preferences are stored locally using PlayerPrefs. Users can remove locally stored preferences by clearing the App's storage or uninstalling the App. Uninstalling the App generally removes its locally stored data, subject to the device's backup and operating-system behaviour.
+                        </p>
+                    </section>
+
+                    <!-- Section 6 -->
+                    <section id="section-6" class="policy-section scroll-mt-24 space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            6. Children's Privacy
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            The App does not knowingly collect personal information from children or any other users.
+                        </p>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            Since the App does not collect personal information, no personal user information is knowingly stored or processed by the developer.
+                        </p>
+                    </section>
+
+                    <!-- Section 7 -->
+                    <section id="section-7" class="policy-section scroll-mt-24 space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            7. Security
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            The App does not transmit personal information to external servers. Game preferences remain on the user's device.
+                        </p>
+                    </section>
+
+                    <!-- Section 8 -->
+                    <section id="section-8" class="policy-section scroll-mt-24 space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            8. Changes to This Privacy Policy
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            This Privacy Policy may be updated if the App's features or data practices change. Any updated version will be published at the same Privacy Policy URL.
+                        </p>
+                    </section>
+
+                    <!-- Section 9 -->
+                    <section id="section-9" class="policy-section scroll-mt-24 space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <h2 class="text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
+                            9. Contact Information
+                        </h2>
+                        <p class="text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                            If you have any questions or concerns regarding this Privacy Policy, you can contact the developer at:
+                        </p>
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                            <p class="text-base text-slate-800 dark:text-slate-200">
+                                <span class="font-medium text-slate-600 dark:text-slate-400">Email:</span>
+                                <a
+                                    href="mailto:pragyanaarav@gmail.com"
+                                    class="ml-1 font-medium text-slate-900 dark:text-emerald-400 underline decoration-slate-400 dark:decoration-emerald-500/60 underline-offset-4 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors break-all"
+                                >pragyanaarav@gmail.com</a>
+                            </p>
+                            <button
+                                id="copyEmailBtn"
+                                type="button"
+                                class="print:hidden inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400 dark:focus:ring-emerald-500"
+                                aria-label="Copy email address"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                                <span id="copyEmailText">Copy</span>
+                            </button>
+                        </div>
+                    </section>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-dashed border-slate-300 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-sm bg-slate-900 dark:bg-emerald-400"></span>
+                <span>Pong Game — Privacy Policy</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="font-mono">Last Updated: December 15, 2026</span>
+                <a href="#top" class="print:hidden hover:text-slate-900 dark:hover:text-white transition-colors underline underline-offset-4">Back to top</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Subtle Toast Notification for Copy Feedback -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-sm font-medium shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200 print:hidden"
+    >
+        Email copied to clipboard
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Light / Dark Mode Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function () {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    try {
+                        localStorage.setItem('pong-privacy-theme', isDark ? 'dark' : 'light');
+                    } catch (e) {
+                        // Ignore storage errors in restricted environments
+                    }
+                });
+            }
+
+            // 2. Print / Save as PDF Button
+            const printBtn = document.getElementById('printBtn');
+            if (printBtn) {
+                printBtn.addEventListener('click', function () {
+                    window.print();
+                });
+            }
+
+            // 3. Copy Email Button (using document.execCommand for broad compatibility)
+            const copyEmailBtn = document.getElementById('copyEmailBtn');
+            const copyEmailText = document.getElementById('copyEmailText');
+            const toast = document.getElementById('toast');
+            let toastTimer = null;
+
+            function showToast(message) {
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2200);
+            }
+
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener('click', function () {
+                    const email = 'pragyanaarav@gmail.com';
+                    try {
+                        const tempInput = document.createElement('textarea');
+                        tempInput.value = email;
+                        tempInput.setAttribute('readonly', '');
+                        tempInput.style.position = 'fixed';
+                        tempInput.style.opacity = '0';
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempInput);
+
+                        if (copyEmailText) copyEmailText.textContent = 'Copied';
+                        showToast('Email copied to clipboard');
+                        setTimeout(function () {
+                            if (copyEmailText) copyEmailText.textContent = 'Copy';
+                        }, 2000);
+                    } catch (err) {
+                        showToast('Unable to copy automatically');
+                    }
+                });
+            }
+
+            // 4. Active Section Highlighting in Desktop Table of Contents
+            const sections = document.querySelectorAll('.policy-section');
+            const tocLinks = document.querySelectorAll('.toc-link');
+
+            if ('IntersectionObserver' in window && sections.length > 0 && tocLinks.length > 0) {
+                const observer = new IntersectionObserver(
+                    function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                const id = entry.target.getAttribute('id');
+                                tocLinks.forEach(function (link) {
+                                    const isActive = link.getAttribute('data-toc-link') === id;
+                                    if (isActive) {
+                                        link.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'font-medium');
+                                        link.classList.remove('text-slate-600', 'dark:text-slate-300');
+                                    } else {
+                                        link.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'font-medium');
+                                        link.classList.add('text-slate-600', 'dark:text-slate-300');
+                                    }
+                                });
+                            }
+                        });
+                    },
+                    {
+                        rootMargin: '-20% 0px -65% 0px',
+                        threshold: 0
+                    }
+                );
+
+                sections.forEach(function (section) {
+                    observer.observe(section);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
